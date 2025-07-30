@@ -4,20 +4,13 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner=new Scanner(System.in);
-        System.out.print("How many numbers you want to find average of?: ");
-        int k=scanner.nextInt();
-        int[] nums=new int[k];
-        int sum=0;
-        System.out.print("please,enter the numbers:");
-        for(int i=0;i< nums.length;i++){
-            nums[i]=scanner.nextInt();
-
-            sum+=nums[i];
+        Scanner scanner = new Scanner(System.in);
+    int [][] nums={{1,2,3},{4,5,6},{7,8,9}};
+    for(int[] num:nums){
+        for(int nu:num){
+            System.out.print(nu+"  ");
         }
-        System.out.println("The average of these numbers is  \n"+sum/k);
-
-
-
-        }
+    System.out.println();
+    }
+    }
 }
