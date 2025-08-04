@@ -26,14 +26,34 @@
             }
         }
     }
+    class third extends Thread{
+    public void run(){
+        for(int i=21;i<=30;i++){
+            try{
+                System.out.println("                       "+i);
+                Thread.sleep(1500);
+            }
+            catch(InterruptedException e){
+                System.out.println("exception occured: "+e );
+            }
+        }
+    }
+    }
 
-    class main{
+    class Main{
     public static void main(String[] args){
-      Thread first =new first();
-      Thread second= new second();
+      first first =new first(); //point to be noted calling a thread class
+        // 'class_name obj_name=new class_name()'
+      second second= new second();
+      third third=new third();
       first.start();
       second.start();
-        }
+        third.start();
+        first.setPriority(Thread.MIN_PRIORITY);
+        second.setPriority(Thread.NORM_PRIORITY);
+        third.setPriority(Thread.MAX_PRIORITY);
+
+    }
         }
 
 
