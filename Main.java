@@ -20,7 +20,7 @@
 
 
     }
-    public static void main(String args[]){
+    public static void main(String[] args){
        try {
            canvote(20);
            canvote(10);
