@@ -1,59 +1,20 @@
 
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+import java.awt.*;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-    class first extends Thread {
-    public void run() {
-        for (int i = 0; i <= 10; i++) {
-            try {
-                System.out.println(i);
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                System.out.println("exception occured: " + e.getMessage());
-            }
-        }
+public class Main {
+    public static void main(String[] args) {
+        // Create the frame (window)
+        JFrame frame = new JFrame();
+                frame.setTitle("this is my first swing app");
+        frame.setSize(420,420);//set frame size
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE );//on pressing 'x' button the window closes
+        frame.setResizable(false);//but doesn't minimize
+        frame.setVisible(true);//making the frame  visible
+        ImageIcon image= new ImageIcon("dice.png");
+        frame.setIconImage(image.getImage());
+        frame.getContentPane().setBackground(new Color(136,136,136));
     }
 }
-    class second extends Thread {
-        public void run() {
-            for (int i = 11; i <= 20; i++) {
-                try {
-                    System.out.println("          "+i);
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    System.out.println("exception occured:" + e.getMessage());
-                }
-            }
-        }
-    }
-    class third extends Thread{
-    public void run(){
-        for(int i=21;i<=30;i++){
-            try{
-                System.out.println("                       "+i);
-                Thread.sleep(1500);
-            }
-            catch(InterruptedException e){
-                System.out.println("exception occured: "+e );
-            }
-        }
-    }
-    }
-
-    class Main{
-    public static void main(String[] args){
-      first first =new first(); //point to be noted calling a thread class
-        // 'class_name obj_name=new class_name()'
-      second second= new second();
-      third third=new third();
-      first.start();
-      second.start();
-        third.start();
-        first.setPriority(Thread.MIN_PRIORITY);
-        second.setPriority(Thread.NORM_PRIORITY);
-        third.setPriority(Thread.MAX_PRIORITY);
-
-    }
-        }
-
 
