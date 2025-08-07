@@ -19,7 +19,7 @@ public class gridlayouteg {
         f.add(b3);
         f.add(b4);
         f.add(b5);
-        f.setLayout(new GridLayout(2,2));
+        f.setLayout(new GridLayout(2,2,1,1));
 
 
     }
