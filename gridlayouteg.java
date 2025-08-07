@@ -1,10 +1,10 @@
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import java.awt.FlowLayout;
+import java.awt.*;
 
 
-public class flowlayouteg {
-    flowlayouteg() {
+public class gridlayouteg {
+    gridlayouteg() {
         JFrame f = new JFrame("flow layout");
         f.setVisible(true);
         f.setSize(420, 420);
@@ -19,12 +19,12 @@ public class flowlayouteg {
         f.add(b3);
         f.add(b4);
         f.add(b5);
-        f.setLayout(new FlowLayout());
+        f.setLayout(new GridLayout(2,2));
 
 
     }
 
     public static void main(String[] args) {
-        new flowlayouteg();
+        new gridlayouteg();
     }
 }
