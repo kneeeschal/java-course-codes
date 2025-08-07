@@ -15,7 +15,7 @@ import java.awt.BorderLayout;
         JButton b3 = new JButton("EAST");
         JButton b4 = new JButton("WEST");
         JButton b5 = new JButton("CENTER");
-
+        f.setLayout(new BorderLayout(10,10));
         f.add(b1, BorderLayout.NORTH);
         f.add(b2, BorderLayout.SOUTH);
         f.add(b3, BorderLayout.EAST);
