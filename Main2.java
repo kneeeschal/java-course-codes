@@ -1,20 +1,26 @@
 import javax.swing.*;
 import java.awt.*;
 
- class Textfield extends JFrame{
-     Textfield() {
-         JTextField txt = new JTextField(20);
-         add(txt);
-         setLayout(new FlowLayout());
-         setDefaultCloseOperation(EXIT_ON_CLOSE);
-         setSize(420,420);
-         setVisible(true);
+ class Passwordfield {
+     Passwordfield(){
+         JFrame f= new JFrame();
+         JLabel label= new JLabel("password:");
+         JPasswordField pass= new JPasswordField("enter the password");
+         label.setBounds(30,100,80,30);
+         pass.setBounds(30,150,100,30);
+         f.add(label);
+         f.add(pass);
+
+         f.setLayout(new FlowLayout());
+         f.setVisible(true);
+         f.setSize(420,420);
+
      }
  }
 
 
 public class Main2 {
     public static void main(String[] args) {
-    new Textfield();
+    new Passwordfield();
     }
 }
