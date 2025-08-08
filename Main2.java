@@ -10,7 +10,8 @@ import java.awt.*;
          pass.setBounds(30,150,100,30);
          f.add(label);
          f.add(pass);
-
+         label=new JLabel("this is another label from same labelname");
+         f.add(label);
          f.setLayout(new FlowLayout());
          f.setVisible(true);
          f.setSize(420,420);
