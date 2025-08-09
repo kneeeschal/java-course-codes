@@ -1,37 +1,25 @@
-import java.awt.BorderLayout;
-import java.awt.Container;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import javax.swing.JColorChooser;
 import javax.swing.JFrame;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JToolBar;
+import javax.swing.JPanel;
 
-public class Main2 {
-    public static void main(final String args[]) {
-        JFrame frame = new JFrame("JToolBar Example");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+class ColorChooser_Example extends JFrame {
+    ColorChooser_Example() {
+        JColorChooser cc = new JColorChooser();
+        setSize(500, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setTitle("Parent Frame");
 
-        JToolBar toolbar = new JToolBar();
-        toolbar.setRollover(true);
+        JPanel p = new JPanel();
+        add(p);
 
-        JButton button = new JButton("button");
-        toolbar.add(button);
+        setVisible(true);
+        Color c = cc.showDialog(this, "Select color", Color.red);
+        p.setBackground(c);
+    }
 
-        toolbar.addSeparator();
-
-        toolbar.add(new JButton("button 2"));
-
-        toolbar.add(new JComboBox(new String[]{"A", "B", "C"}));
-
-        Container contentPane = frame.getContentPane();
-        contentPane.add(toolbar, BorderLayout.NORTH);
-
-        JTextArea textArea = new JTextArea();
-        JScrollPane pane = new JScrollPane(textArea);
-        contentPane.add(pane, BorderLayout.CENTER);
-
-        frame.setSize(350, 150);
-        frame.setVisible(true);
+    public static void main(String[] args) {
+        new ColorChooser_Example();
     }
 }
