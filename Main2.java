@@ -1,44 +1,37 @@
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.InputEvent;
-import java.awt.event.InputMethodEvent;
-import java.awt.event.KeyEvent;
-
-class mnemonicsaccelerators{
-
-     mnemonicsaccelerators(){
-         JFrame f= new JFrame("KEYBOARD MNEMONICS AND ACCELERATORS");
-         JMenuBar mb= new JMenuBar();
-         JMenu jmFile = new JMenu("File");
-         jmFile.setMnemonic(KeyEvent.VK_F);
-
-         JMenuItem jmiOpen = new JMenuItem("Open", KeyEvent.VK_O);
-         jmiOpen.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, InputEvent.CTRL_DOWN_MASK));
-
-         JMenuItem jmiClose = new JMenuItem("Close", KeyEvent.VK_C);
-         jmiClose.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.CTRL_DOWN_MASK));
-
-         JMenuItem jmiSave = new JMenuItem("Save", KeyEvent.VK_S);
-         jmiSave.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
-
-         JMenuItem jmiExit = new JMenuItem("Exit", KeyEvent.VK_E);
-         jmiExit.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, InputEvent.CTRL_DOWN_MASK));
-            jmFile.add(jmiOpen);
-         jmFile.add(jmiClose);
-         jmFile.add(jmiSave);
-         jmFile.add(jmiExit);
-         mb.add(jmFile);
-         f.setJMenuBar(mb);
-         f.setVisible(true);
-         f.setSize(420,420);
-
-     }
- }
-
+import java.awt.BorderLayout;
+import java.awt.Container;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JToolBar;
 
 public class Main2 {
-    public static void main(String[] args) {
-    new mnemonicsaccelerators();
+    public static void main(final String args[]) {
+        JFrame frame = new JFrame("JToolBar Example");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        JToolBar toolbar = new JToolBar();
+        toolbar.setRollover(true);
+
+        JButton button = new JButton("button");
+        toolbar.add(button);
+
+        toolbar.addSeparator();
+
+        toolbar.add(new JButton("button 2"));
+
+        toolbar.add(new JComboBox(new String[]{"A", "B", "C"}));
+
+        Container contentPane = frame.getContentPane();
+        contentPane.add(toolbar, BorderLayout.NORTH);
+
+        JTextArea textArea = new JTextArea();
+        JScrollPane pane = new JScrollPane(textArea);
+        contentPane.add(pane, BorderLayout.CENTER);
+
+        frame.setSize(350, 150);
+        frame.setVisible(true);
     }
 }
