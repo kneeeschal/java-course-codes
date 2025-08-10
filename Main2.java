@@ -1,25 +1,29 @@
-import java.awt.Color;
-import java.awt.FlowLayout;
-import javax.swing.JColorChooser;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
 
-class ColorChooser_Example extends JFrame {
-    ColorChooser_Example() {
-        JColorChooser cc = new JColorChooser();
-        setSize(500, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setTitle("Parent Frame");
 
-        JPanel p = new JPanel();
-        add(p);
-
+class ActionEventHandling extends JFrame {
+    ActionEventHandling(){
+        JButton b= new JButton("click here");
+        b.setBounds(90,140,200,200);
+        JTextField tf= new JTextField(10);
+        tf.setBounds(60,50,170,20);
+        b.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                tf.setText("hello");
+            }
+        });
+        add(b);
+        add(tf);
+        setSize(420,420);
+        setLayout(null);
         setVisible(true);
-        Color c = cc.showDialog(this, "Select color", Color.red);
-        p.setBackground(c);
+    }
+    public static  void  main(String[] args){
+        new ActionEventHandling();
     }
 
-    public static void main(String[] args) {
-        new ColorChooser_Example();
+
     }
-}
