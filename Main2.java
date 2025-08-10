@@ -1,29 +1,45 @@
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 
+ class EventHandling extends JFrame implements FocusListener {
+    private final JTextField tf1;
+    private final JTextField tf2;
 
-class ActionEventHandling extends JFrame {
-    ActionEventHandling(){
-        JButton b= new JButton("click here");
-        b.setBounds(90,140,200,200);
-        JTextField tf= new JTextField(10);
-        tf.setBounds(60,50,170,20);
-        b.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                tf.setText("hello");
-            }
-        });
-        add(b);
-        add(tf);
-        setSize(420,420);
-        setLayout(null);
+    public EventHandling() {
+        setTitle("Focus Listener Example");
+        setLayout(new GridLayout(2, 1));
+        setSize(200, 200);
+
+        tf1 = new JTextField();
+        tf2 = new JTextField();
+
+        add(tf1);
+        add(tf2);
+
+        tf1.addFocusListener(this);
+        tf2.addFocusListener(this);
+
         setVisible(true);
     }
-    public static  void  main(String[] args){
-        new ActionEventHandling();
+    @Override
+    public void focusGained(FocusEvent e) {
+        if (e.getSource() == tf1) {
+            tf1.setBackground(Color.YELLOW);
+        } else if (e.getSource() == tf2) {
+            tf2.setBackground(Color.YELLOW);
+        }
+    }
+        @Override
+    public void focusLost(FocusEvent e) {
+        if (e.getSource() == tf1) {
+            tf1.setBackground(Color.WHITE);
+        } else if (e.getSource() == tf2) {
+            tf2.setBackground(Color.WHITE);
+        }
     }
 
-
+    public static void main(String[] args) {
+        new EventHandling();
     }
+}
