@@ -1,45 +1,32 @@
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
+import java.sql.*;
 
- class EventHandling extends JFrame implements FocusListener {
-    private final JTextField tf1;
-    private final JTextField tf2;
-
-    public EventHandling() {
-        setTitle("Focus Listener Example");
-        setLayout(new GridLayout(2, 1));
-        setSize(200, 200);
-
-        tf1 = new JTextField();
-        tf2 = new JTextField();
-
-        add(tf1);
-        add(tf2);
-
-        tf1.addFocusListener(this);
-        tf2.addFocusListener(this);
-
-        setVisible(true);
-    }
-    @Override
-    public void focusGained(FocusEvent e) {
-        if (e.getSource() == tf1) {
-            tf1.setBackground(Color.YELLOW);
-        } else if (e.getSource() == tf2) {
-            tf2.setBackground(Color.YELLOW);
-        }
-    }
-        @Override
-    public void focusLost(FocusEvent e) {
-        if (e.getSource() == tf1) {
-            tf1.setBackground(Color.WHITE);
-        } else if (e.getSource() == tf2) {
-            tf2.setBackground(Color.WHITE);
-        }
-    }
-
+class ScrollResultSet {
     public static void main(String[] args) {
-        new EventHandling();
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/user", "root", "");
+            Statement st = con.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+            ResultSet rs = st.executeQuery("select * from Movies");
+            System.out.println("RECORDS IN THE TABLE...");
+            while (rs.next()) {
+                System.out.println(rs.getString(1) + " " + rs.getString(2));
+            }
+            rs.first();
+            System.out.println("FIRST RECORD...");
+            System.out.println(rs.getString(1) + " " + rs.getString(2));
+            rs.absolute(3);
+            System.out.println("THIRD RECORD...");
+            System.out.println(rs.getString(1) + " " + rs.getString(2));
+            rs.last();
+            System.out.println("LAST RECORD...");
+            System.out.println(rs.getString(1) + " " + rs.getString(2));
+            rs.previous();
+            rs.relative(-1);
+            System.out.println("FIRST RECORD...");
+            System.out.println(rs.getString(1) + " " + rs.getString(2));
+            con.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 }
